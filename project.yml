@@ -1,0 +1,32 @@
+name: SilentAlertKB
+options:
+  bundleIdPrefix: com.example
+settings:
+  IPHONEOS_DEPLOYMENT_TARGET: 15.0
+targets:
+  SilentAlertKB:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    resources:
+      - path: Shared/Resources
+    dependencies:
+      - target: KeyboardExtension
+        embed: true
+    settings:
+      INFOPLIST_FILE: App/Info.plist
+
+  KeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardExtension
+      - path: Shared
+    resources:
+      - path: Shared/Resources
+    settings:
+      INFOPLIST_FILE: KeyboardExtension/Info.plist
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.SilentAlertKB.Keyboard
+
